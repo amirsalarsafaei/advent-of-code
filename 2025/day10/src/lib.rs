@@ -54,9 +54,7 @@ pub fn get_manual(input_type: InputType) -> Result<Manual, String> {
                             .collect::<Result<Vec<u32>, String>>()?;
                         machine.joltage_requirements = joltage_values;
                     }
-                    _ => {
-                        return Err(format!("Unexpected part format: {}", part))
-                    }
+                    _ => return Err(format!("Unexpected part format: {}", part)),
                 }
                 Ok(machine)
             },
@@ -65,4 +63,3 @@ pub fn get_manual(input_type: InputType) -> Result<Manual, String> {
     .collect::<Result<Vec<Machine>, String>>()
     .map(|machines| Manual { machines })
 }
-
