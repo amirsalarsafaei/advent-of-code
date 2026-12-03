@@ -1,0 +1,12 @@
+[workspace]
+resolver = "3"
+members = ["rust-utils", "day*"]
+exclude = ["template"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+utils = { path = "rust-utils" }
+itertools = "0.14"
