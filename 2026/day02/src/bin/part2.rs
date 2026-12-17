@@ -1,12 +1,11 @@
-use std::{error::Error, iter};
+use std::error::Error;
 
-use day02::{WAYPOINTS, calc_robot_distance, get_waypoint_idx, input};
-use itertools::Itertools;
+use day02::{WAYPOINTS, get_waypoint_idx, input};
 use utils::Input;
 
 fn main() -> Result<(), Box<dyn Error>> {
     let answer = solve(
-        input(Input::Test)
+        input(Input::from_args()?)
             .lines()
             .last()
             .expect("line doesnt exist"),

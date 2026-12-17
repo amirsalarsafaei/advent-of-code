@@ -1,11 +1,11 @@
 use std::error::Error;
 
 use day02::{calc_robot_distance, input};
-use utils::{Input, WAYPOINTS, calc_robot_distance};
+use utils::Input;
 
 fn main() -> Result<(), Box<dyn Error>> {
     let answer = solve(
-        input(Input::Test)
+        input(Input::from_args()?)
             .lines()
             .last()
             .expect("line doesnt exist"),

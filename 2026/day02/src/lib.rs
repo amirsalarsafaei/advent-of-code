@@ -1,15 +1,6 @@
-use utils::Input;
+utils::inputs!();
 
-const SAMPLE: &str = include_str!("../inputs/sample.txt");
-const TEST: &str = include_str!("../inputs/test.txt");
 pub const WAYPOINTS: &[char] = &['r', 'o', 'y', 'g', 'b', 'v'];
-
-pub fn input(kind: Input) -> &'static str {
-    match kind {
-        Input::Sample => SAMPLE,
-        Input::Test => TEST,
-    }
-}
 
 pub fn calc_robot_distance(input: String) -> usize {
     let mut idx = 0;

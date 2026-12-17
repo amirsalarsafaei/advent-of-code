@@ -2,7 +2,7 @@
 
 Workspace layout mirroring 2025, on edition 2024.
 
-- `rust-utils/` — shared crate `utils`: `Input` selector and generic parsers.
+- `rust-utils/` — shared crate `utils`: the `Input` selector, the `inputs!` macro that bundles a day's files, and generic parsers.
 - `day01/` — one crate per day; `src/lib.rs` bundles the inputs, `src/bin/part{1,2}.rs` solve the parts.
 - `template/` — starting point for a new day. It is excluded from the workspace.
 
@@ -34,15 +34,24 @@ use day02::input;
 
 ## Inputs
 
-Each day's `src/lib.rs` chooses between two compile-time bundled files:
+Each day's `src/lib.rs` starts with:
+
+```rust
+utils::inputs!();
+```
+
+The macro bundles two files next to the crate and defines `input(kind)`:
 
 - `inputs/sample.txt` — the example from the puzzle statement (`Input::Sample`).
 - `inputs/test.txt` — the full puzzle input (`Input::Test`).
 
 ## Running
 
+The bin reads its input flag from the command line, defaulting to `--test`:
+
 ```sh
-cargo run -p day01 --bin part1
-cargo run -p day02 --bin part2
+cargo run -p day01 --bin part1                 # inputs/test.txt
+cargo run -p day01 --bin part1 -- --sample     # inputs/sample.txt
+cargo run -p day02 --bin part2 -- --test       # explicit, same as default
 cargo test --workspace
 ```

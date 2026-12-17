@@ -4,7 +4,7 @@ use day01::input;
 use utils::Input;
 
 fn main() -> Result<(), Box<dyn Error>> {
-    let input_list = input(Input::Test)
+    let input_list = input(Input::from_args()?)
         .lines()
         .map(|line| line.parse::<i64>().map_err(|e| e.to_string()))
         .collect::<Result<Vec<i64>, String>>()
@@ -15,7 +15,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
-fn solve(input: &Vec<i64>) -> i64 {
+fn solve(input: &[i64]) -> i64 {
     let mut counts: HashMap<i64, i64> = HashMap::new();
     input.iter().for_each(|x| {
         if let Some(count) = counts.get(&x) {
