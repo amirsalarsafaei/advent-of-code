@@ -1,12 +1,10 @@
-[workspace]
-resolver = "3"
-members = ["rust-utils", "day*"]
-exclude = ["template"]
-
-[workspace.package]
+[package]
+name = "aoc2026"
 version = "0.1.0"
 edition = "2024"
 
-[workspace.dependencies]
-utils = { path = "rust-utils" }
+[lib]
+name = "utils"
+
+[dependencies]
 itertools = "0.14"

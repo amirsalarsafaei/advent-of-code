@@ -1,57 +1,31 @@
 # Advent of Code 2026 — Rust
 
-Workspace layout mirroring 2025, on edition 2024.
+One package on edition 2024. Each day is a binary whose parts are modules.
 
-- `rust-utils/` — shared crate `utils`: the `Input` selector, the `inputs!` macro that bundles a day's files, and generic parsers.
-- `day01/` — one crate per day; `src/lib.rs` bundles the inputs, `src/bin/part{1,2}.rs` solve the parts.
-- `template/` — starting point for a new day. It is excluded from the workspace.
+- `src/lib.rs` — shared crate `utils`: argument parsing, the `inputs!` macro that bundles a day's files, `run`, and generic parsers.
+- `src/bin/dayNN/` — one binary per day:
+  - `main.rs` bundles the inputs, holds code shared by both parts, and calls `utils::run`.
+  - `part1.rs`, `part2.rs` each expose `pub fn solve(input: &str)` returning any `Display` type. Shared items in `main.rs` are reached with `use super::...`.
+  - `inputs/sample.txt` — the example from the puzzle statement.
+  - `inputs/test.txt` — the full puzzle input.
+- `template/` — starting point for a new day. Nothing in it names the day, so it is copied unchanged.
 
 ## Adding a day
 
 ```sh
-cp -r template day02
+make day           # next day after the highest existing dayNN
+make day DAY=7     # a specific day, creates src/bin/day07
 ```
 
-Then rename the package and update the bins' `use` line:
-
-```toml
-# day02/Cargo.toml
-name = "day02"
-version.workspace = true
-edition.workspace = true
-
-[dependencies]
-utils.workspace = true
-itertools.workspace = true
-```
-
-```rust
-// day02/src/bin/part1.rs, part2.rs
-use day02::input;
-```
-
-`day*` is a workspace glob, so the new crate is picked up automatically.
-
-## Inputs
-
-Each day's `src/lib.rs` starts with:
-
-```rust
-utils::inputs!();
-```
-
-The macro bundles two files next to the crate and defines `input(kind)`:
-
-- `inputs/sample.txt` — the example from the puzzle statement (`Input::Sample`).
-- `inputs/test.txt` — the full puzzle input (`Input::Test`).
+`make day` only runs `cp -r template src/bin/dayNN`; cargo discovers `src/bin/*/main.rs` on its own.
 
 ## Running
 
-The bin reads its input flag from the command line, defaulting to `--test`:
+Without a part number both parts run; the input defaults to `--test`:
 
 ```sh
-cargo run -p day01 --bin part1                 # inputs/test.txt
-cargo run -p day01 --bin part1 -- --sample     # inputs/sample.txt
-cargo run -p day02 --bin part2 -- --test       # explicit, same as default
-cargo test --workspace
+cargo run --bin day01                  # both parts, inputs/test.txt
+cargo run --bin day01 -- 1 --sample    # part 1 on inputs/sample.txt
+cargo run --bin day02 -- 2             # part 2 on inputs/test.txt
+cargo test
 ```

@@ -1,8 +1,0 @@
-[package]
-name = "day01"
-version.workspace = true
-edition.workspace = true
-
-[dependencies]
-utils.workspace = true
-itertools.workspace = true

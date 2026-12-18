@@ -1,22 +1,8 @@
-use std::error::Error;
+use super::{WAYPOINTS, get_waypoint_idx, route};
 
-use day02::{WAYPOINTS, get_waypoint_idx, input};
-use utils::Input;
-
-fn main() -> Result<(), Box<dyn Error>> {
-    let answer = solve(
-        input(Input::from_args()?)
-            .lines()
-            .last()
-            .expect("line doesnt exist"),
-    );
-    println!("part 2: {answer}");
-    Ok(())
-}
-
-fn solve(input: &str) -> i32 {
+pub fn solve(input: &str) -> i32 {
     let mut counts: [i32; WAYPOINTS.len()] = [0; WAYPOINTS.len()];
-    input
+    route(input)
         .chars()
         .for_each(|ch| counts[get_waypoint_idx(ch).expect("unexpected char in input")] += 1);
 

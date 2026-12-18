@@ -1,18 +1,9 @@
-use std::error::Error;
-
-use day03::input;
 use itertools::Itertools;
-use utils::Input;
 
-fn main() -> Result<(), Box<dyn Error>> {
-    let raw = input(Input::from_args()?);
-    let grid: Vec<&[u8]> = raw.lines().map(str::as_bytes).collect();
-    let answer = solve(&grid);
-    println!("part 2: {answer}");
-    Ok(())
-}
+use super::grid;
 
-fn solve(grid: &[&[u8]]) -> usize {
+pub fn solve(input: &str) -> usize {
+    let grid = grid(input);
     let height = grid.len();
     let width = grid.first().expect("input was empty").len();
 
